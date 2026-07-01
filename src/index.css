@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-ink-900 font-body
+      focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-shadow;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F4F6F9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature element: ticket asset-tag chip, styled like a hardware label
+   with a perforated edge + priority-colored stripe, riffing on the
+   physical "asset tag" stickers ICT teams put on hardware. */
+.asset-tag {
+  position: relative;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.asset-tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.asset-tag.priority-high::before { background-color: #DC2626; }
+.asset-tag.priority-medium::before { background-color: #D97706; }
+.asset-tag.priority-low::before { background-color: #0D9488; }
+
+.perforated {
+  background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: center;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 3px;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
